@@ -15,3 +15,5 @@ echo "lvcreate -s -L $SNAPSHOTSIZE -n $SNAPSHOTNAME $LV"
 # back up snapshot
 echo "backup snapshot with:"
 echo "python $SCRIPT_DIR/backup.py $SNAPSHOTLV $SNAPSHOTNAME"
+echo "or, if using a uv virtual environment:"
+echo "$SCRIPT_DIR/.venv/bin/python $SCRIPT_DIR/backup.py $SNAPSHOTLV $SNAPSHOTNAME"

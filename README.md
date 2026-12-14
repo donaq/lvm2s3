@@ -4,7 +4,16 @@ A set of scripts for backing up a LVM volume to s3-compatible storage (tested on
 
 ## Dependencies
 
-`pip install -r requirements.txt`
+From the repository directory, use [uv](https://docs.astral.sh/uv/getting-started/installation/) to create a virtual environment and install the Python dependencies:
+
+```bash
+uv venv
+uv pip install -r requirements.txt
+```
+
+`backup.sh` prints a command that uses `.venv/bin/python` directly, so you don't need to activate the environment. To use `python` from this environment in any shell, run `source .venv/bin/activate` from the repository directory.
+
+Alternatively, install the dependencies in your current Python environment with `pip install -r requirements.txt`.
 
 ## Back up
 
@@ -26,6 +35,16 @@ export SNAPSHOTSIZE=200G # for example
 ### Usage
 
 Run `./backup.sh` as root and follow the instructions.
+
+### Clean up
+
+After the backup completes successfully, remove the local snapshot in the same root shell:
+
+```bash
+lvremove /dev/<volume-group>/<YYYYMMDD>-snapshot
+```
+
+Use the snapshot path printed by `backup.sh`. If it's no longer in your shell history, use `lvs` or `lvdisplay` to find it.
 
 ## Restore
 
